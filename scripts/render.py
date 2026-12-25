@@ -11,7 +11,7 @@ import subprocess as sp
 import unicodedata as ud
 
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import ImageChops, Image, ImageDraw, ImageFont, features
 
 FRAME = (1080, 1920)
 FPS = 30
@@ -90,7 +90,52 @@ def validate(p, refs, history, duration):
         p['watermark']=None
     for key in ['ar']+langs+(['mark'] if p['watermark'] else [])+['active']:
         require(re.fullmatch(r'#[0-9a-fA-F]{6}',p['colors'][key]), 'Invalid color '+key)
-    require(p['colors']['ar'].lower()!=p['colors']['active'].lower(),'Use a distinct highlight')
+    rgb=lambda k:bytes.fromhex(p['colors'][k][1:])
+    require(math.dist(rgb('ar'),rgb('active'))>=54,'Use a clearly visible highlight')
+
+
+def transcript(text):
+    # Comparison only. Never use this reduced form for display or source checks.
+    return [''.join(c for c in ud.normalize('NFD', w)
+                    if ud.category(c).startswith('L') and c != 'ـ').replace('ٱ','ا')
+            for w in tokens(text)]
+
+
+def check_listening(audio, p, refs, log):
+    digest=hashlib.sha256()
+    with audio.open('rb') as f:
+        for part in iter(lambda:f.read(1<<20), b''):
+            digest.update(part)
+    require(log['sha256']==digest.hexdigest(), 'Listening notes belong to a different recording')
+    require(len(log['segments'])==len(refs), 'Check every heard segment including repeats')
+    for i, (r,a) in enumerate(zip(refs,log['segments'])):
+        require(transcript(a['heard'])==transcript(r['text']),
+                'Replay segment '+str(i+1)+' at '+str(a['start'])+'s. Words differ from '+r['ref'])
+        first=next(c['starts'][0] for c in p['cues'] if c['passage']==i)
+        require(a['start']>=0 and abs(first-a['start'])<=.35, 'Check start of segment '+str(i+1))
+    require(p.get('rationale','').strip(),'Document why the design and fonts suit this recording')
+
+
+def motion_test(scene, duration, ref):
+    # Hold caption parameters constant, so changing text alone cannot pass.
+    count=max(3, min(120, math.ceil(duration/2)))
+    previous=None
+    frozen=0
+    scores=[]
+    for n in range(count+1):
+        t=duration*(n+.07)/(count+1)
+        frame=scene['frame'](t,duration,ref,.5)
+        require(frame.size==FRAME and frame.mode=='RGB','Check scene size and color space')
+        current=frame.resize((135,240),Image.Resampling.BOX)
+        if previous is not None:
+            diff=ImageChops.difference(current,previous).convert('L').histogram()
+            score=sum(diff[3:])/sum(diff)
+            scores.append(score)
+            frozen=frozen+1 if score<.002 else 0
+            require(frozen<3,'Scene appears frozen near '+str(round(t,2))+'s')
+        previous=current
+    require(sum(scores)/len(scores)>.01, 'Scene motion too limited. Check independent depth layers')
+    print('Motion samples',len(scores),'Mean changed fraction',round(sum(scores)/len(scores),4))
 
 
 def fingerprints(p, history):
@@ -224,8 +269,10 @@ def main():
     refs=json.loads(read('source.json'))
     hist=json.loads(read(args.history)) if args.history.exists() else []
     validate(p,refs,hist,duration)
+    check_listening(args.audio.resolve(),p,refs,json.loads(read('listening.json')))
     prints=fingerprints(p,hist)
     scene=runpy.run_path('scene.py')
+    motion_test(scene,duration,refs[0]['ref'])
     folder=Path('proofs')
     folder.mkdir(exist_ok=True)
     cues=p['cues']
@@ -236,11 +283,16 @@ def main():
         active=sum(s<=t for s in c['starts'])-1
         img=compose(p,scene,c,refs[c['passage']]['ref'],sections(p,c),t,duration,active)
         img.save(folder/f'proof-{i:04}.png')
+        for j,start in enumerate(c['starts']):
+            end=c['starts'][j+1] if j+1<len(c['starts']) else c['end']
+            probe=(start+end)/2
+            ph=compose(p,scene,c,refs[c['passage']]['ref'],sections(p,c),probe,duration,j)
+            ph.resize((360,640),Image.Resampling.LANCZOS).save(folder/f'word-{i:04}-{j:03}.png')
     print('Proofs',len(cues),'Words',sum(len(c['words']) for c in cues),'Seconds',duration,flush=True)
     if args.preview:
         return
     out=args.out.resolve()
-    require(args.history.resolve() not in {out,args.audio.resolve(),Path('project.json').resolve(),Path('source.json').resolve(),Path('scene.py').resolve()},'Use a separate history file')
+    require(args.history.resolve() not in {out,args.audio.resolve(),Path('project.json').resolve(),Path('source.json').resolve(),Path('scene.py').resolve(),Path('listening.json').resolve()},'Use a separate history file')
     require(out.suffix.lower()=='.mp4' and not out.exists(),'Choose a new .mp4 output path')
     args_ff=['ffmpeg','-v','error','-n','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r',str(FPS),
              '-i','pipe:0','-i',str(args.audio.resolve()),'-map','0:v:0','-map','1:a:0','-map_metadata','-1',
@@ -265,6 +317,16 @@ def main():
     sp.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
     for i,t in enumerate(times):
         sp.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(out),'-frames:v','1',str(folder/f'decoded-{i:04}.png')],check=True)
+    # Inspect a decoded frame during each spoken word. Keep thumbnails local.
+    wanted=set()
+    for c in cues:
+        for j,start in enumerate(c['starts']):
+            end=c['starts'][j+1] if j+1<len(c['starts']) else c['end']
+            wanted.add(math.ceil(start*FPS) if (end-start)*FPS<2 else round((start+end)*FPS/2))
+    expr='+'.join('eq(n'+chr(92)+','+str(n)+')' for n in sorted(wanted))
+    sp.run(['ffmpeg','-v','error','-y','-i',str(out),'-an','-vf',
+            'select='+expr+',scale=360:640','-fps_mode','passthrough',
+            str(folder/'review-%05d.png')],check=True)
     hist=[x for x in hist if x['id']!=p['id']]
     hist.append({'id':p['id'],'design':p['design'],'fingerprints':prints})
     args.history.parent.mkdir(parents=True,exist_ok=True)
