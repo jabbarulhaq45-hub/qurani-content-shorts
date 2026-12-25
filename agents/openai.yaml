@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qurani Content Shorts"
+  short_description: "Turn Quran audio into original multilingual Shorts"
+  default_prompt: "Use $qurani-content-shorts to create a new animation from my Quran recitation."
