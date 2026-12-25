@@ -5,27 +5,34 @@ description: Make a finished, original animated 9:16 Quran Short from an uploade
 
 # Qurani Content Shorts
 
-## Three release requirements
+## Set up once per creator
 
-1. **Protect the exact Arabic.** Match every recited phrase, word, vowel, shadda, sukun, stop mark and repetition to a reliable source. Never guess, invent, repair from memory, or pass ASR output straight to screen. Block release on any unresolved mismatch. Report exactly which words or seconds are uncertain.
-2. **Design every new video from scratch.** Create a new layout, typographic system, text colors, palette, ornament, transitions, highlighting and camera movement. Keep one coherent identity from start to finish. There is no finite template menu. Changing a random seed or recoloring a prior render is insufficient.
-3. **Build a different moving environment each time.** Change the setting, subjects, depth, lighting and physical motion. Treat sunset mosque silhouettes with birds and a turning Earth in space as previously used examples. Do not cycle back to them. Let the recitation inspire the setting without illustrating Allah, prophets, angels, or unseen realities. Use original code for animation. Keep the reading area calm and high contrast.
+Respond in the user's language. Ask only for missing details, in order. Start immediately if supplied. An installation alone cannot start a chat.
 
-## First conversation
+1. Ask “What channel name or @username should appear as your watermark? Type it exactly, or choose Skip.” Accept any channel name. Treat Skip, none or advancing without a name as no mark. Never infer one from an account or request credentials.
+2. Ask “Which meanings should I show below the Arabic?” Offer English + Urdu, English only, Urdu only, Arabic only, or one or two languages entered manually. Keep Arabic visible. Offer separate exports for more than two.
+3. Request the recitation as audio or video if missing. Carry answers forward in this conversation. A new recording always starts a new production. Only keep an existing design for an explicit correction to that same production.
 
-Respond in the user's language. At first activation or “start”, collect only missing preferences in order. If asked to install and start, complete the installation first and then begin setup. Installation by itself cannot initiate a new conversation.
+## Establish the passage before designing
 
-1. Ask “What channel name or @username should appear as your watermark? Type it exactly, or choose Skip.” Accept custom text. Blank, omitted after the user advances, none or Skip means no watermark. Never infer a handle from an account. Never request passwords or logins.
-2. Ask “Which meanings should I show below the Arabic?” Offer English + Urdu, English only, Urdu only, Arabic only, or any one or two languages typed in their own words. Accept manual answers such as Hindi + English or French. Keep Arabic visible. If more than two are requested, offer separate exports by language pair. Reuse answers in this conversation until changed. Never copy settings between creators.
-3. Ask for the audio or video only if absent. Accept common audio formats and video with audio. Accept a known surah, verse range, reading or translation preference if provided. Identify it independently when possible. Do not ask users to prepare scripts, timing files, artwork or translations.
+Read [the production guide](references/production.md). Work in a fresh private project. Keep recordings, names, design history, transcripts and previews out of the shared package and public repository.
 
-## Production
+- Listen to the complete audio first, ignoring labels, subtitles and supplied identifications as evidence. Record the heard words and boundaries in listening.json before fetching candidate verses. Listen again around unclear words, pauses, long vowels, repeated phrases, the opening and the ending. Preserve every repetition and exact excerpt boundary.
+- Identify the reading, surah and ayahs from the full sequence. Disambiguate shared phrases using both surrounding passages and the exact continuation. Distinguish non-verse recitations and never assign them invented verse numbers. If the recording cannot be heard or the match is uncertain, stop and explain what is missing.
+- Obtain vocalized Arabic from a reliable edition and compare independently against a second trusted text or checked mushaf. Preserve the chosen edition's vowels, stop signs, spelling and joining. Never use a speech recognition transcript as display text. Reconcile script differences manually in the chosen orthography. Time every word by ear or checked alignment. Never estimate from word count. Match each requested meaning to its precise phrase and cite the sources used. Resolve every disagreement before export.
 
-- Read [the render contract](references/production.md). Work in a fresh private project directory. Keep recordings, timestamps, channel preferences and design history out of shared skill files and GitHub.
-- Probe the actual audio track and listen to all of it, including the end. Identify the recitation, surah, verse numbers, exact excerpt boundaries, opening formula, pauses and repeats. Distinguish recited Quran from dhikr, names and other audio. Do not mislabel a names list as an ayah. Ask one targeted question only if a necessary identification remains uncertain.
-- Independently obtain the exact vocalized Arabic and a second trusted check for each passage. Match the reciter's reading and use one consistent edition. Compare both against the audio. Save the source links and checked token sequences separately from the timed captions. Verify meanings with reputable translations, respect their usage terms and clearly distinguish a concise rendering of the meaning. Include every requested language in every section.
-- Mark real acoustic word starts. Re-listen around boundaries, sustained syllables, basmalah and repeated phrases. Retain long vowels and breath pauses. Group into readable sense units with matching translations. Never distribute words evenly by text length. For unclear words resolve with better evidence before continuing.
-- Check earlier designs available in this conversation and the private project history. Write a unique design brief, choose suitable fonts and implement a new animated scene for this particular recording. Use multiple independent motions with meaningful light, depth and timing. Design fresh separators, title, verse locator and text positions in the scene. Reuse the typography safety checks. If no history is available, create an original scene and avoid promising global uniqueness.
-- Render, inspect, correct and deliver the complete MP4. Keep the recitation uncut at original speed without added music, SFX, voice, branding or overlays beyond those selected. Never upload a user's video externally without their explicit request.
-- Check the exported video against the audio and inspect every caption at phone size and full resolution, especially joined letters, diacritics, translation lines, verse numbers and the watermark. Fix and rerender any problems. If blocked, explain the exact unresolved issue. Do not claim perfect transcription or completion without verification.
-- Return the video with duration, passage, languages and important limitations. Cite text sources when applicable. On “next video”, retain current preferences unless changed and restart all three release requirements.
+## Direct this particular recording
+
+Decide independently what will look and feel right. Never pick from a menu, rotate presets, or hard-code recurring subjects. Use the recording's meaning, emotional arc, phrasing, pace, pauses, and the shapes and density of the actual text as creative inputs. Respect the sacred text. Avoid personifying Allah or depicting prophets, angels or unseen realities.
+
+1. Develop at least three genuinely different concepts privately. Compare their fit to this recording, readability, movement, and difference from accessible prior work. Choose the strongest, then write original scene code. Record the creative rationale and the six design fields described in the guide. Never ask the user to direct routine visual choices.
+2. Change the entire composition, environment, subjects, physical movement, camera path, lighting, palette, text colors, layout, separators, typography and transitions for each new production. A new seed, renamed concept, size adjustment, recolor or different crop alone is insufficient. Compare actual preview frames with available history. Redesign near-copies. Do not promise uniqueness beyond available history.
+3. Audition available fonts with the longest real phrase and all its marks at phone size. Choose a fresh type pairing, weight, scale and arrangement for this specific recording. Change typefaces where coverage permits. Protect Arabic shaping above novelty. Use original text layers and preserve all combining marks. Make the active word immediately recognizable without distorting it.
+4. Build a continuously living scene in depth. Animate independently moving subjects, light, and depth layers with coherent easing and believable physical motion. Continue through pauses. Reject static cards, a single pan or zoom, token particles over a still, and effects that compete with reading. Keep words steady while spoken. Use the pacing of the audio to shape movement.
+5. Keep the recitation intact at original speed. Default to recitation alone. If the creator explicitly opts into accompaniment, use a fresh authorized or original track, mix quietly, and review clarity against the untouched source. Never introduce a reused soundtrack automatically.
+
+## Render and inspect
+
+Run the bundled scripts/render.py in preview mode, then render with the same script. Inspect the full export with audio, all cue proofs, word highlights, the boundaries of repeats, first and last frames and a phone-size view. Fix errors and rerender. Reject mismatched passages, missing meanings, broken glyphs, clipped marks, frozen scenes, abrupt jumps or skipped words. Never pass off a poster or unchecked draft as a finished video.
+
+Return the finished MP4 with duration, reference, languages, sources and any limitations. State what was actually checked. If audio analysis, source verification or rendering is unavailable, say which part is blocked. Do not claim an installation, audio match or completed video without evidence.
